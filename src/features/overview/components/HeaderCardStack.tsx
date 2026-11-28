@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Player, PlayerSeasonStat } from '@/features/players/types';
 import { PlayerMonthlyStat, PlayerWeeklyStat } from '@/store/footballStore';
 import {
@@ -41,6 +41,7 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isStackHovered, setIsStackHovered] = useState(false);
 
   // ── 1. Calculate All Card Stack Items ──
   const cards = useMemo<CardStackItem[]>(() => {
@@ -104,8 +105,8 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       items.push({
         id: `potm-cur-${top.player.id}`,
         type: 'potm',
-        tag: `POTM · ${curMonthName}`,
-        tagIcon: <Crown className="w-3.5 h-3.5 text-red-400" />,
+        tag: `POTM THIS MONTH (${curMonthName})`,
+        tagIcon: <Crown className="w-3 h-3 text-red-400 shrink-0" />,
         title: 'PLAYER OF THE MONTH',
         subtitle: `${curMonthName} ${curYear} Leader`,
         player: top.player,
@@ -140,8 +141,8 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       items.push({
         id: `potm-last-${topLast.player.id}`,
         type: 'potm',
-        tag: `POTM · ${lastMonthName}`,
-        tagIcon: <Trophy className="w-3.5 h-3.5 text-amber-400" />,
+        tag: `POTM LAST MONTH (${lastMonthName})`,
+        tagIcon: <Trophy className="w-3 h-3 text-amber-400 shrink-0" />,
         title: 'LAST MONTH MVP',
         subtitle: `${lastMonthName} ${lastMonthYear} Winner`,
         player: topLast.player,
@@ -176,7 +177,7 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
         id: `potw-cur-${topWeek.player.id}`,
         type: 'potw',
         tag: `POTW · WEEK ${latestWeekly.week}`,
-        tagIcon: <Zap className="w-3.5 h-3.5 text-sky-400" />,
+        tagIcon: <Zap className="w-3 h-3 text-sky-400 shrink-0" />,
         title: 'PLAYER OF THE WEEK',
         subtitle: `Week ${latestWeekly.week} Peak Form`,
         player: topWeek.player,
@@ -203,8 +204,8 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       items.push({
         id: `scorer-week-${topWeekScorer.player.id}`,
         type: 'top-scorer',
-        tag: 'TOP SCORER · WEEK',
-        tagIcon: <Flame className="w-3.5 h-3.5 text-orange-400" />,
+        tag: `TOP SCORER · WEEK ${latestWeekly.week}`,
+        tagIcon: <Flame className="w-3 h-3 text-orange-400 shrink-0" />,
         title: 'TOP SCORER (WEEK)',
         subtitle: `Matchday Firepower`,
         player: topWeekScorer.player,
@@ -228,8 +229,8 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       items.push({
         id: `scorer-month-${topMonthScorer.player.id}`,
         type: 'top-scorer',
-        tag: `TOP SCORER · ${curMonthName}`,
-        tagIcon: <Flame className="w-3.5 h-3.5 text-rose-400" />,
+        tag: `TOP SCORER · THIS MONTH (${curMonthName})`,
+        tagIcon: <Flame className="w-3 h-3 text-rose-400 shrink-0" />,
         title: 'TOP SCORER (MONTH)',
         subtitle: `${curMonthName} Goal Machine`,
         player: topMonthScorer.player,
@@ -253,8 +254,8 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       items.push({
         id: `golden-boot-${goldenBoot.player.id}`,
         type: 'top-scorer',
-        tag: 'GOLDEN BOOT',
-        tagIcon: <Trophy className="w-3.5 h-3.5 text-amber-300" />,
+        tag: 'GOLDEN BOOT · ALL-TIME',
+        tagIcon: <Trophy className="w-3 h-3 text-amber-300 shrink-0" />,
         title: 'GOLDEN BOOT LEADER',
         subtitle: 'All-Time Club Top Scorer',
         player: goldenBoot.player,
@@ -352,14 +353,38 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
 
   const totalCards = cards.length;
 
+  // Keep activeIndex in bounds if cards list shrinks
+  useEffect(() => {
+    if (totalCards > 0 && activeIndex >= totalCards) {
+      setActiveIndex(0);
+    }
+  }, [totalCards, activeIndex]);
+
+  // Automatic timed scroll (pauses on hover, resets timer on manual interaction)
+  useEffect(() => {
+    if (totalCards <= 1 || isStackHovered) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % totalCards);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [totalCards, isStackHovered, activeIndex]);
+
   if (totalCards === 0) return null;
 
   return (
-    <div className="relative flex flex-col items-center select-none" style={{ perspective: '1400px' }}>
+    <div
+      className="relative flex flex-col items-center select-none"
+      style={{ perspective: '1400px' }}
+      onMouseEnter={() => setIsStackHovered(true)}
+      onMouseLeave={() => {
+        setIsStackHovered(false);
+        setHoveredIndex(null);
+      }}
+    >
       
-      {/* ═══ 3D CoverFlow / Card Stack Container (Compact Mobile Height) ═══ */}
+      {/* ═══ 3D CoverFlow / Card Stack Container (Compact Height) ═══ */}
       <div
-        className="relative w-[185px] sm:w-[235px] md:w-[265px] h-[270px] sm:h-[350px] md:h-[395px]"
+        className="relative w-[190px] sm:w-[235px] md:w-[260px] h-[225px] sm:h-[280px] md:h-[315px]"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {cards.map((card, i) => {
@@ -500,7 +525,7 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
               />
 
               {/* Player Photo Cutout in Center */}
-              <div className="absolute inset-x-0 bottom-10 h-[78%] z-10 pointer-events-none flex items-end justify-center overflow-hidden">
+              <div className="absolute inset-x-0 bottom-12 h-[74%] z-10 pointer-events-none flex items-end justify-center overflow-hidden">
                 <img
                   src={imageSrc}
                   alt={card.player.name}
@@ -511,20 +536,31 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
                 />
               </div>
 
-              {/* Bottom: Player Name & Stat Value */}
-              <div className="absolute bottom-0 inset-x-0 p-3.5 z-20 bg-gradient-to-t from-black via-black/90 to-transparent pt-5 flex items-baseline justify-between pointer-events-none">
-                <h4 className="font-heading text-lg sm:text-xl font-black text-white uppercase tracking-tight truncate max-w-[70%]">
-                  {card.player.name}
-                </h4>
-                <div
-                  className="font-mono text-xs sm:text-sm font-black px-2 py-0.5 rounded-none border backdrop-blur-sm"
-                  style={{
-                    color: card.accentColor,
-                    borderColor: `${card.accentColor}60`,
-                    backgroundColor: `${card.accentColor}18`,
-                  }}
-                >
-                  {card.statValue}
+              {/* Bottom: Player Name, Stat Value & Card Category Label */}
+              <div className="absolute bottom-0 inset-x-0 px-2.5 sm:px-3 pb-2.5 pt-8 z-20 bg-gradient-to-t from-black via-black/95 to-transparent flex flex-col gap-1 pointer-events-none">
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <h4 className="font-heading text-xs sm:text-sm md:text-base font-black text-white uppercase tracking-tight leading-tight line-clamp-2 min-w-0 flex-1">
+                    {card.player.name}
+                  </h4>
+                  <div
+                    className="font-mono text-[10px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-none border backdrop-blur-sm whitespace-nowrap shrink-0"
+                    style={{
+                      color: card.accentColor,
+                      borderColor: `${card.accentColor}60`,
+                      backgroundColor: `${card.accentColor}18`,
+                    }}
+                  >
+                    {card.statValue}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 min-w-0 pt-0.5 border-t border-white/10">
+                  {card.tagIcon}
+                  <span
+                    className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider truncate"
+                    style={{ color: card.accentColor }}
+                  >
+                    {card.tag}
+                  </span>
                 </div>
               </div>
             </div>

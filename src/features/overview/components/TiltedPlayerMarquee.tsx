@@ -112,9 +112,21 @@ export const TiltedPlayerMarquee: React.FC<TiltedPlayerMarqueeProps> = ({
   }
 
   return (
-    <div className="relative w-full overflow-hidden py-8 sm:py-12 bg-[#090a0f] border-b border-white/10">
+    <div className="relative w-full overflow-hidden py-8 sm:py-12 bg-[#070709] border-b border-white/10">
+      {/* Background Artwork matching OverviewHeroHeader */}
+      <div className="absolute inset-0 z-0 select-none pointer-events-none">
+        <img
+          src="/images/headerBack.svg"
+          alt=""
+          aria-hidden
+          className="w-full h-full object-cover object-center opacity-85"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_35%,_rgba(188,1,0,0.22),_transparent_65%)]" />
+      </div>
+
       {/* Straight dynamic showcase */}
-      <div className="flex flex-col gap-8 sm:gap-10">
+      <div className="relative z-10 flex flex-col gap-8 sm:gap-10">
         {/* Row 1: Top 10 Monthly — Scroll Left */}
         {monthlyTop10.length > 0 && (
           <div>
