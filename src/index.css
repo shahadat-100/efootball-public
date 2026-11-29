@@ -582,12 +582,10 @@
 /* ═══ PORTFOLIO ZIGZAG MARQUEE TAPES (Straddling Section Border) ═══ */
 .marquee-zigzag-stage {
   position: relative;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  width: 100%;
   height: clamp(80px, 9vw, 110px);
-  margin-top: clamp(-40px, -4.5vw, -55px);
-  margin-bottom: clamp(-40px, -4.5vw, -55px);
+  margin-top: clamp(-30px, -3.5vw, -45px);
+  margin-bottom: clamp(-30px, -3.5vw, -45px);
   z-index: 30;
   pointer-events: none;
   overflow: visible;
@@ -596,8 +594,8 @@
 
 .marquee-zigzag-tape {
   position: absolute;
-  left: -8vw;
-  width: 116vw;
+  left: -4%;
+  width: 108%;
   overflow: hidden;
   white-space: nowrap;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);

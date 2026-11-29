@@ -219,8 +219,9 @@ interface FootballStore {
   matchEntriesHasMore: boolean;
   loadMoreMatchEntries: () => Promise<void>;
   
-  fetchNews: () => Promise<void>;
+  fetchNews: (force?: boolean) => Promise<void>;
   setNews: (n: NewsArticle[]) => void;
+  _newsLastFetchedAt: number;
 
   fetchSeasons: () => Promise<void>;
   fetchPlayerSeasonStats: () => Promise<void>;
@@ -245,6 +246,7 @@ export const useFootballStore = create<FootballStore>()(
       matches: [],
       matchEntries: [],
       news: [],
+      _newsLastFetchedAt: 0,
       seasons: [],
       playerSeasonStats: [],
       playerMonthlyStats: [],
@@ -531,16 +533,20 @@ export const useFootballStore = create<FootballStore>()(
         }
         if (error) console.error('Error loading more match entries:', error);
       },
-      fetchNews: async () => {
-        if (get().news.length > 0) return;
-        // Fix: project only needed columns, put NULL dates last, and tiebreak by created_at desc
+      fetchNews: async (force?: boolean) => {
+        // Re-fetch if forced, or if stale (older than 2 minutes), or if empty
+        const STALE_MS = 2 * 60 * 1000; // 2 minutes
+        const lastFetched = get()._newsLastFetchedAt;
+        const isStale = Date.now() - lastFetched > STALE_MS;
+        if (!force && !isStale && get().news.length > 0) return;
+
         const { data, error } = await supabase
           .from('news')
           .select('id, title, content, author, category, hot, date, image, created_at')
           .order('date', { ascending: false, nullsFirst: false })
           .order('created_at', { ascending: false, nullsFirst: false })
           .limit(200);
-        if (data) set({ news: data as NewsArticle[] });
+        if (data) set({ news: data as NewsArticle[], _newsLastFetchedAt: Date.now() });
         if (error) console.error('Error fetching news:', error);
       },
       setNews: (news: NewsArticle[]) => set({ news }),

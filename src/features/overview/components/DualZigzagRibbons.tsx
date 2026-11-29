@@ -1,15 +1,70 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { supabase } from '@/lib/supabase';
 import { Player } from '@/features/players/types';
 
+export interface ClubRank {
+  id: string;
+  image_url: string | null;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  theme_color?: string | null;
+}
+
 interface DualZigzagRibbonsProps {
+  clubRanks?: ClubRank[];
   overallTop10?: { player: Player; points: number; rank: number }[];
   monthlyTop10?: { player: Player; points: number; rank: number }[];
 }
 
+interface RibbonItem {
+  text: string;
+  imageUrl?: string | null;
+}
+
+const DEFAULT_CLUB_RANKS: { title: string; rank: string }[] = [
+  { title: 'CHAMPIONS TOURNAMENT', rank: 'OVERALL RANK - 1' },
+  { title: 'SUPER LEAGUE CUP', rank: 'OVERALL RANK - 2' },
+  { title: 'PREMIER DIVISION', rank: 'OVERALL RANK - 3' },
+  { title: 'NATIONAL CHAMPIONSHIP', rank: 'OVERALL RANK - 5' },
+  { title: 'WINTER TOURNAMENT', rank: 'OVERALL RANK - 10' },
+  { title: 'ANNUAL CLUB CUP', rank: 'OVERALL RANK - 15' },
+];
+
 export const DualZigzagRibbons: React.FC<DualZigzagRibbonsProps> = ({
-  overallTop10 = [],
-  monthlyTop10 = [],
+  clubRanks: propClubRanks,
 }) => {
+  const [fetchedClubRanks, setFetchedClubRanks] = useState<ClubRank[]>([]);
+
+  // Fetch official Club Ranks from the database (matching Club Info section)
+  useEffect(() => {
+    if (propClubRanks && propClubRanks.length > 0) return;
+
+    let isMounted = true;
+    const loadClubRanks = async () => {
+      try {
+        const { data } = await supabase
+          .from('club_ranks')
+          .select('id, image_url, title, subtitle, description, theme_color')
+          .order('created_at', { ascending: true });
+
+        if (isMounted && data && data.length > 0) {
+          setFetchedClubRanks(data);
+        }
+      } catch {
+        // Fallback to default club ranks
+      }
+    };
+
+    loadClubRanks();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [propClubRanks]);
+
+  const activeRanks = propClubRanks && propClubRanks.length > 0 ? propClubRanks : fetchedClubRanks;
+
   // Tape 1 (Red tape): Club identity, athletic motto & pride
   const tape1Items = useMemo(
     () => [
@@ -24,34 +79,25 @@ export const DualZigzagRibbons: React.FC<DualZigzagRibbonsProps> = ({
     []
   );
 
-  // Tape 2 (Black tape): Live database rankings & player points
-  const tape2Items = useMemo(() => {
-    const list: string[] = [];
-
-    if (overallTop10 && overallTop10.length > 0) {
-      overallTop10.slice(0, 5).forEach((entry) => {
-        const medal = entry.rank === 1 ? '👑' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : '⚽';
-        list.push(`${medal} RANK #${entry.rank}: ${entry.player.name.toUpperCase()} (${entry.points} PTS)`);
+  // Tape 2 (Black tape): Tournament Ranks from Club Info section (Tournament Title & Rank in description)
+  const tape2Items: RibbonItem[] = useMemo(() => {
+    if (activeRanks.length > 0) {
+      return activeRanks.map((rank) => {
+        // Tournament Title is rank.title, Rank is in rank.description (e.g. "Overall Rank - 15")
+        const rankLabel = rank.description ? `: ${rank.description.toUpperCase()}` : '';
+        const subtitlePart = rank.subtitle ? ` (${rank.subtitle.toUpperCase()})` : '';
+        return {
+          text: `🏆 ${rank.title.toUpperCase()}${rankLabel}${subtitlePart}`,
+          imageUrl: rank.image_url || '/images/club-logo.jpg',
+        };
       });
     }
 
-    if (monthlyTop10 && monthlyTop10.length > 0) {
-      monthlyTop10.slice(0, 3).forEach((entry) => {
-        list.push(`🔥 POTM #${entry.rank}: ${entry.player.name.toUpperCase()} (${entry.points} PTS)`);
-      });
-    }
-
-    if (list.length === 0) {
-      list.push(
-        'RANK #1: THE ENIGMATIC ELITE',
-        'LEADERBOARD LOADING',
-        'IN MYSTERY WE REIGN',
-        'DOMINATE THE PITCH'
-      );
-    }
-
-    return list;
-  }, [overallTop10, monthlyTop10]);
+    return DEFAULT_CLUB_RANKS.map((r) => ({
+      text: `🏆 ${r.title}: ${r.rank}`,
+      imageUrl: '/images/club-logo.jpg',
+    }));
+  }, [activeRanks]);
 
   return (
     <div
@@ -92,16 +138,16 @@ export const DualZigzagRibbons: React.FC<DualZigzagRibbonsProps> = ({
         </div>
       </div>
 
-      {/* Tape 2: Jet Black Tape with Crimson Red Border Lines (Angled +1.6deg, scrolls right) */}
+      {/* Tape 2: Jet Black Tape with Crimson Red Border Lines (Angled +1.6deg, scrolls right) - Shows CLUB RANKS */}
       <div className="marquee-zigzag-tape marquee-zigzag-tape--black py-1.5 sm:py-2.5 font-black uppercase text-sm sm:text-lg md:text-xl tracking-wider">
         <div className="animate-zigzag-right">
           {/* Run 1 */}
           <span className="marquee-zigzag-run">
             {tape2Items.map((item, idx) => (
               <span key={`t2-a-${idx}`} className="marquee-zigzag-item">
-                <span>{item}</span>
+                <span>{item.text}</span>
                 <img
-                  src="/images/club-logo.jpg"
+                  src={item.imageUrl || '/images/club-logo.jpg'}
                   alt=""
                   aria-hidden
                   className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 rounded-full object-cover border-[1.5px] border-amber-400/90 shadow-[0_2px_8px_rgba(0,0,0,0.9)] ml-3 sm:ml-4 inline-block shrink-0 select-none pointer-events-none"
@@ -113,9 +159,9 @@ export const DualZigzagRibbons: React.FC<DualZigzagRibbonsProps> = ({
           <span className="marquee-zigzag-run" aria-hidden="true">
             {tape2Items.map((item, idx) => (
               <span key={`t2-b-${idx}`} className="marquee-zigzag-item">
-                <span>{item}</span>
+                <span>{item.text}</span>
                 <img
-                  src="/images/club-logo.jpg"
+                  src={item.imageUrl || '/images/club-logo.jpg'}
                   alt=""
                   aria-hidden
                   className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 rounded-full object-cover border-[1.5px] border-amber-400/90 shadow-[0_2px_8px_rgba(0,0,0,0.9)] ml-3 sm:ml-4 inline-block shrink-0 select-none pointer-events-none"

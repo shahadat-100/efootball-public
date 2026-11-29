@@ -56,6 +56,9 @@ export function LatestNewsCards({ news, limit = 3, onViewAll }: LatestNewsCardsP
               <img 
                 src={article.image || '/images/hero-banner.jpg'} 
                 alt={article.title} 
+                loading="lazy"
+                decoding="async"
+                onError={e => { (e.currentTarget as HTMLImageElement).src = '/images/hero-banner.jpg'; }}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               

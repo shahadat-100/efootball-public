@@ -274,124 +274,164 @@ export function Overview({ setTab }: OverviewProps) {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
 
-      {/* ═══ Full-Width Edge-to-Edge Overview Hero Header ═══ */}
-      <OverviewHeroHeader
-        setTab={setTab}
-        players={players}
-        playerSeasonStats={playerSeasonStats}
-        playerWeeklyStats={playerWeeklyStats}
-        playerMonthlyStats={playerMonthlyStats}
-      />
-
-      {/* ═══ DUAL ZIGZAG RIBBONS: STRADDLED DIRECTLY ON THE BORDER BETWEEN HEADER & CAROUSEL (SAME AS TAPE!) ═══ */}
-      <DualZigzagRibbons overallTop10={overallTop10} monthlyTop10={monthlyTop10} />
-
-      {/* ═══ Full-Width Edge-to-Edge Player Carousel Marquee ═══ */}
+      {/* ═══ Full-Width Edge-to-Edge Hero & Player Showcase Zone (Unified Continuous Container) ═══ */}
       <div 
-        className="relative overflow-hidden mb-12 bg-[#090a0f]"
+        className="relative overflow-hidden -mt-4 sm:-mt-6 lg:-mt-10 mb-12 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         style={{
           width: '100vw',
           marginLeft: 'calc(-50vw + 50%)',
           marginRight: 'calc(-50vw + 50%)',
         }}
       >
-        <TiltedPlayerMarquee monthlyTop10={monthlyTop10} overallTop10={overallTop10} />
+        {/* Continuous Background Artwork across the ENTIRE zone (Hero + Ribbons + Marquee) */}
+        <div className="absolute inset-0 z-0 select-none pointer-events-none">
+          <img
+            src="/images/headerBack.svg"
+            alt=""
+            aria-hidden
+            className="w-full h-full object-cover object-center opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/85" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_35%,_rgba(188,1,0,0.22),_transparent_65%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/80 to-transparent" />
+        </div>
+
+        <div className="relative z-10 flex flex-col">
+          {/* 1. Hero Header */}
+          <OverviewHeroHeader
+            setTab={setTab}
+            players={players}
+            playerSeasonStats={playerSeasonStats}
+            playerWeeklyStats={playerWeeklyStats}
+            playerMonthlyStats={playerMonthlyStats}
+          />
+
+          {/* 2. Dual Zigzag Ribbons: Straddled on the seam inside the dark continuous container */}
+          <DualZigzagRibbons />
+
+          {/* 3. Player Marquee Cards */}
+          <TiltedPlayerMarquee monthlyTop10={monthlyTop10} overallTop10={overallTop10} />
+        </div>
       </div>
 
-      {birthdayPlayers.length > 0 && (
-        <div className="relative overflow-hidden rounded-3xl mb-8 border border-border bg-gradient-to-r from-card via-muted/40 to-card shadow-lg">
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {confettiPieces.map(piece => (
-              <span
-                key={piece.id}
-                className="absolute rounded-sm opacity-90 birthday-confetti"
-                style={{
-                  left: piece.left,
-                  top: piece.top,
-                  width: `${piece.size}px`,
-                  height: `${piece.size * 0.55}px`,
-                  backgroundColor: piece.color,
-                  animationDelay: piece.delay,
-                  animationDuration: piece.duration,
-                  transform: `rotate(${piece.rotation})`,
-                  ['--confetti-drift' as any]: piece.drift,
-                }}
+      {/* ═══ Section 2: Club Stats & Records Showcase (with secondsec.svg Background) ═══ */}
+      <div 
+        className="relative overflow-hidden mb-12 py-8 sm:py-12 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+        style={{
+          width: '100vw',
+          marginLeft: 'calc(-50vw + 50%)',
+          marginRight: 'calc(-50vw + 50%)',
+        }}
+      >
+        {/* Background Artwork secondsec.svg */}
+        <div className="absolute inset-0 z-0 select-none pointer-events-none">
+          <img
+            src="/images/secondsec.svg"
+            alt=""
+            aria-hidden
+            className="w-full h-full object-cover object-center opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,_rgba(188,1,0,0.18),_transparent_65%)]" />
+        </div>
+
+        <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
+          {birthdayPlayers.length > 0 && (
+            <div className="relative overflow-hidden rounded-3xl mb-8 border border-border bg-gradient-to-r from-card via-muted/40 to-card shadow-lg">
+              <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                {confettiPieces.map(piece => (
+                  <span
+                    key={piece.id}
+                    className="absolute rounded-sm opacity-90 birthday-confetti"
+                    style={{
+                      left: piece.left,
+                      top: piece.top,
+                      width: `${piece.size}px`,
+                      height: `${piece.size * 0.55}px`,
+                      backgroundColor: piece.color,
+                      animationDelay: piece.delay,
+                      animationDuration: piece.duration,
+                      transform: `rotate(${piece.rotation})`,
+                      ['--confetti-drift' as any]: piece.drift,
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="absolute inset-0 opacity-35 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.10),_transparent_30%)]" />
+              <div className="relative p-5 md:p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 border border-primary/15 flex items-center justify-center">
+                    <PartyPopper className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.3em] font-black text-primary/70 mb-1">Birthday Alert</p>
+                    <h2 className="text-xl md:text-2xl font-black text-foreground leading-tight">
+                      {birthdayPlayers.length === 1
+                        ? `Today is ${birthdayPlayers[0].name}'s birthday`
+                        : `Today is ${birthdayPlayers.length} players' birthday`}
+                    </h2>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Send them some love and make their day special.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {birthdayPlayers.map(player => (
+                    <div
+                      key={player.id}
+                      className="flex items-center gap-3 rounded-2xl border border-border bg-background/80 px-3 py-2 shadow-sm backdrop-blur-sm"
+                    >
+                      <Avatar name={player.name} src={player.profileImageUrl} size={32} className="ring-2 ring-primary/15" />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <Cake className="w-3.5 h-3.5 text-primary" />
+                          <span className="text-sm font-semibold text-foreground truncate">{player.name}</span>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground truncate">Wish them a great day</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Stat Cards Row */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6 mb-10 stagger-children">
+            {cards.map(c => (
+              <StatCard
+                key={c.label}
+                label={c.label}
+                value={c.value}
+                accent={c.color}
+                icon={c.icon}
+                onClick={() => setTab(c.tab)}
               />
             ))}
           </div>
-          <div className="absolute inset-0 opacity-35 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.10),_transparent_30%)]" />
-          <div className="relative p-5 md:p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 border border-primary/15 flex items-center justify-center">
-                <PartyPopper className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] font-black text-primary/70 mb-1">Birthday Alert</p>
-                <h2 className="text-xl md:text-2xl font-black text-foreground leading-tight">
-                  {birthdayPlayers.length === 1
-                    ? `Today is ${birthdayPlayers[0].name}'s birthday`
-                    : `Today is ${birthdayPlayers.length} players' birthday`}
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Send them some love and make their day special.
-                </p>
-              </div>
-            </div>
 
-            <div className="flex flex-wrap gap-2">
-              {birthdayPlayers.map(player => (
-                <div
-                  key={player.id}
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-background/80 px-3 py-2 shadow-sm backdrop-blur-sm"
-                >
-                  <Avatar name={player.name} src={player.profileImageUrl} size={32} className="ring-2 ring-primary/15" />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <Cake className="w-3.5 h-3.5 text-primary" />
-                      <span className="text-sm font-semibold text-foreground truncate">{player.name}</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground truncate">Wish them a great day</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+          {/* Club Records and Milestones */}
+          <ClubRecords players={players} matches={matches} matchEntries={matchEntries} />
+          <TeamMilestones playerSeasonStats={playerSeasonStats} />
 
-      {/* Stat Cards Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6 mb-10 stagger-children">
-        {cards.map(c => (
-          <StatCard
-            key={c.label}
-            label={c.label}
-            value={c.value}
-            accent={c.color}
-            icon={c.icon}
-            onClick={() => setTab(c.tab)}
+          {/* Player Spotlights */}
+          <PlayerSpotlights
+            players={players}
+            playerSeasonStats={playerSeasonStats}
+            playerWeeklyStats={playerWeeklyStats}
+            playerMonthlyStats={playerMonthlyStats}
           />
-        ))}
+
+          {/* Top Scorer Spotlights */}
+          <TopScorerSpotlights
+            players={players}
+            playerSeasonStats={playerSeasonStats}
+            playerWeeklyStats={playerWeeklyStats}
+            playerMonthlyStats={playerMonthlyStats}
+          />
+        </div>
       </div>
-
-      {/* Club Records and Milestones */}
-      <ClubRecords players={players} matches={matches} matchEntries={matchEntries} />
-      <TeamMilestones playerSeasonStats={playerSeasonStats} />
-
-      {/* Player Spotlights */}
-      <PlayerSpotlights
-        players={players}
-        playerSeasonStats={playerSeasonStats}
-        playerWeeklyStats={playerWeeklyStats}
-        playerMonthlyStats={playerMonthlyStats}
-      />
-
-      {/* Top Scorer Spotlights */}
-      <TopScorerSpotlights
-        players={players}
-        playerSeasonStats={playerSeasonStats}
-        playerWeeklyStats={playerWeeklyStats}
-        playerMonthlyStats={playerMonthlyStats}
-      />
 
       {/* Main Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 stagger-children" style={{ animationDelay: '0.6s' }}>

@@ -26,31 +26,9 @@ export const OverviewHeroHeader: React.FC<OverviewHeroHeaderProps> = ({
   };
 
   return (
-    <div
-      className="relative overflow-hidden -mt-4 sm:-mt-6 lg:-mt-10 bg-[#070709] border-b border-white/10"
-      style={{
-        width: '100vw',
-        marginLeft: 'calc(-50vw + 50%)',
-        marginRight: 'calc(-50vw + 50%)',
-      }}
-    >
-      {/* ═══ Background Artwork (STRETCHES ACROSS ENTIRE HEIGHT INCLUDING RIBBONS!) ═══ */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        <img
-          src="/images/headerBack.svg"
-          alt=""
-          aria-hidden
-          className="w-full h-full object-cover object-center opacity-85"
-        />
-        {/* Subtle gradient veil for clean contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/85" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_35%,_rgba(188,1,0,0.22),_transparent_65%)]" />
-        {/* Subtle atmospheric ambient glow */}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/70 to-transparent" />
-      </div>
-
+    <div className="relative w-full">
       {/* ═══ Hero Main Content (Left: Title & Command | Right: 3D Interactive Card Stack) ═══ */}
-      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-14 pb-10 sm:pb-14 lg:pb-16">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-8 sm:pt-12 pb-6 sm:pb-8 lg:pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* ══ Left 7/12: Monumental Athletic Title, Motto & Button (Original Left-Aligned) ══ */}
