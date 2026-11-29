@@ -21,6 +21,7 @@ import { HallOfFameCarousel } from '@/features/overview/components/HallOfFameCar
 import { TiltedPlayerMarquee } from '@/features/overview/components/TiltedPlayerMarquee';
 import { OverviewHeroHeader } from '@/features/overview/components/OverviewHeroHeader';
 import { DualZigzagRibbons } from '@/features/overview/components/DualZigzagRibbons';
+import { AthleticTapeDivider } from '@/features/overview/components/AthleticTapeDivider';
 
 import { Target, Trophy, XCircle, Users, Activity, Medal, Cake, PartyPopper } from 'lucide-react';
 import { Avatar } from '@/shared/components';
@@ -314,43 +315,8 @@ export function Overview({ setTab }: OverviewProps) {
         </div>
       </div>
 
-      {/* ═══ Flat Athletic Divider Tape (Conceals Seam Between Both Section Background Images) ═══ */}
-      <div 
-        className="relative z-20 select-none pointer-events-none -mt-3.5 sm:-mt-4 -mb-3.5 sm:-mb-4 overflow-hidden"
-        style={{
-          width: '100vw',
-          marginLeft: 'calc(-50vw + 50%)',
-          marginRight: 'calc(-50vw + 50%)',
-        }}
-        aria-hidden="true"
-      >
-        <div className="w-full bg-[#bc0100] border-y-2 border-white shadow-[0_10px_35px_rgba(0,0,0,0.85)] py-2 sm:py-2.5">
-          <div className="w-full overflow-hidden whitespace-nowrap flex items-center justify-around gap-4 px-4 text-white font-heading font-black text-xs sm:text-sm uppercase tracking-[0.22em]">
-            <div className="flex items-center gap-2 shrink-0">
-              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
-              <span>THE ENIGMATIC ELITE</span>
-            </div>
-            <span className="text-white/40 hidden sm:inline">·</span>
-            <div className="flex items-center gap-2 shrink-0">
-              <span>⚡ OFFICIAL CLUB ARCHIVES</span>
-            </div>
-            <span className="text-white/40 hidden md:inline">·</span>
-            <div className="flex items-center gap-2 shrink-0">
-              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
-              <span>DOMINATE THE PITCH</span>
-            </div>
-            <span className="text-white/40 hidden lg:inline">·</span>
-            <div className="flex items-center gap-2 shrink-0">
-              <span>🔥 CLUB STATS & RECORDS</span>
-            </div>
-            <span className="text-white/40 hidden xl:inline">·</span>
-            <div className="flex items-center gap-2 shrink-0">
-              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
-              <span>FORGED IN GLORY</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* ═══ Nike-Style Athletic Paper Tape Divider (Conceals Seam Between Both Section Background Images) ═══ */}
+      <AthleticTapeDivider />
 
       {/* ═══ Section 2: Club Stats & Records Showcase (with secondsec.svg Background — Ends BEFORE Player Spotlights) ═══ */}
       <div 
