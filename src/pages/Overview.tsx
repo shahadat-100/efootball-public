@@ -314,7 +314,45 @@ export function Overview({ setTab }: OverviewProps) {
         </div>
       </div>
 
-      {/* ═══ Section 2: Club Stats & Records Showcase (with secondsec.svg Background) ═══ */}
+      {/* ═══ Flat Athletic Divider Tape (Conceals Seam Between Both Section Background Images) ═══ */}
+      <div 
+        className="relative z-20 select-none pointer-events-none -mt-3.5 sm:-mt-4 -mb-3.5 sm:-mb-4 overflow-hidden"
+        style={{
+          width: '100vw',
+          marginLeft: 'calc(-50vw + 50%)',
+          marginRight: 'calc(-50vw + 50%)',
+        }}
+        aria-hidden="true"
+      >
+        <div className="w-full bg-[#bc0100] border-y-2 border-white shadow-[0_10px_35px_rgba(0,0,0,0.85)] py-2 sm:py-2.5">
+          <div className="w-full overflow-hidden whitespace-nowrap flex items-center justify-around gap-4 px-4 text-white font-heading font-black text-xs sm:text-sm uppercase tracking-[0.22em]">
+            <div className="flex items-center gap-2 shrink-0">
+              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
+              <span>THE ENIGMATIC ELITE</span>
+            </div>
+            <span className="text-white/40 hidden sm:inline">·</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <span>⚡ OFFICIAL CLUB ARCHIVES</span>
+            </div>
+            <span className="text-white/40 hidden md:inline">·</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
+              <span>DOMINATE THE PITCH</span>
+            </div>
+            <span className="text-white/40 hidden lg:inline">·</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <span>🔥 CLUB STATS & RECORDS</span>
+            </div>
+            <span className="text-white/40 hidden xl:inline">·</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <img src="/images/club-logo.jpg" alt="" className="w-5 h-5 rounded-full border border-white/85 object-cover" />
+              <span>FORGED IN GLORY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══ Section 2: Club Stats & Records Showcase (with secondsec.svg Background — Ends BEFORE Player Spotlights) ═══ */}
       <div 
         className="relative overflow-hidden mb-12 py-8 sm:py-12 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         style={{
@@ -414,24 +452,23 @@ export function Overview({ setTab }: OverviewProps) {
           {/* Club Records and Milestones */}
           <ClubRecords players={players} matches={matches} matchEntries={matchEntries} />
           <TeamMilestones playerSeasonStats={playerSeasonStats} />
-
-          {/* Player Spotlights */}
-          <PlayerSpotlights
-            players={players}
-            playerSeasonStats={playerSeasonStats}
-            playerWeeklyStats={playerWeeklyStats}
-            playerMonthlyStats={playerMonthlyStats}
-          />
-
-          {/* Top Scorer Spotlights */}
-          <TopScorerSpotlights
-            players={players}
-            playerSeasonStats={playerSeasonStats}
-            playerWeeklyStats={playerWeeklyStats}
-            playerMonthlyStats={playerMonthlyStats}
-          />
         </div>
       </div>
+
+      {/* ═══ Section 3: Player Spotlights & Top Scorers (Separate Section) ═══ */}
+      <PlayerSpotlights
+        players={players}
+        playerSeasonStats={playerSeasonStats}
+        playerWeeklyStats={playerWeeklyStats}
+        playerMonthlyStats={playerMonthlyStats}
+      />
+
+      <TopScorerSpotlights
+        players={players}
+        playerSeasonStats={playerSeasonStats}
+        playerWeeklyStats={playerWeeklyStats}
+        playerMonthlyStats={playerMonthlyStats}
+      />
 
       {/* Main Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 stagger-children" style={{ animationDelay: '0.6s' }}>

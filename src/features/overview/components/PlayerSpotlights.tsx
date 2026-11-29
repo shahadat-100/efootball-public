@@ -191,8 +191,8 @@ export function PlayerSpotlights({ players, playerSeasonStats, playerWeeklyStats
 
   return (
     <div className="mb-12 stagger-children">
-      <h3 className="font-heading font-bold text-[22px] tracking-tight mb-4 flex items-center gap-2 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-        <SparklesIcon className="text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" /> Player Spotlights
+      <h3 className="font-heading font-bold text-[22px] tracking-tight mb-4 flex items-center gap-2 text-foreground">
+        <SparklesIcon className="text-amber-500" /> Player Spotlights
       </h3>
       <div className="flex flex-col md:flex-row gap-6">
         {weekTop.data && (
