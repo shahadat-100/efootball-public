@@ -276,7 +276,7 @@ export function Overview({ setTab }: OverviewProps) {
 
       {/* ═══ Full-Width Edge-to-Edge Hero & Player Showcase Zone (Unified Continuous Container) ═══ */}
       <div 
-        className="relative overflow-hidden -mt-4 sm:-mt-6 lg:-mt-10 mb-12 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+        className="relative overflow-hidden -mt-4 sm:-mt-6 lg:-mt-10 mb-0 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         style={{
           width: '100vw',
           marginLeft: 'calc(-50vw + 50%)',
@@ -323,16 +323,16 @@ export function Overview({ setTab }: OverviewProps) {
           marginRight: 'calc(-50vw + 50%)',
         }}
       >
-        {/* Background Artwork secondsec.svg */}
+        {/* Background Artwork secondsec.svg — clear and visible */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <img
             src="/images/secondsec.svg"
             alt=""
             aria-hidden
-            className="w-full h-full object-cover object-center opacity-85"
+            className="w-full h-full object-cover object-center opacity-95"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/90" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,_rgba(188,1,0,0.18),_transparent_65%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/70" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,_rgba(188,1,0,0.12),_transparent_65%)]" />
         </div>
 
         <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
