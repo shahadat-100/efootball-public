@@ -158,11 +158,11 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
           </div>
         </div>
 
-        {/* ═══ Main Showcase Grid (3 Columns: Left Centered Grid | Center Cutout | Right Stat Card) ═══ */}
+        {/* ═══ Main Showcase Grid (3 Columns: Left Centered Grid (3 cols) | Center Cutout (4 cols) | Right Stat Card (5 cols)) ═══ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[580px] sm:min-h-[640px] lg:min-h-[700px]">
           
           {/* ─── Column 1: Left 15-Player Thumbnail Grid (Centered Vertically) ─── */}
-          <div className="lg:col-span-4 flex flex-col justify-center my-auto">
+          <div className="lg:col-span-3 xl:col-span-3 flex flex-col justify-center my-auto">
             <div className="flex items-center justify-between pb-2 text-xs uppercase tracking-widest text-white/60 font-semibold border-b border-white/10 mb-3 max-w-[340px]">
               <span className="flex items-center gap-1.5 text-[11px]">
                 <Sparkles className="w-3 h-3 text-amber-400" />
@@ -187,7 +187,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                     type="button"
                     className={`group relative aspect-square rounded-none overflow-hidden transition-all duration-200 focus:outline-none ${
                       isSelected
-                        ? 'outline outline-2 outline-red-600 outline-offset-0 shadow-[0_0_20px_rgba(220,38,38,0.85)] scale-105 z-20'
+                        ? 'border-2 border-red-600 shadow-[0_0_20px_rgba(220,38,38,0.85)] scale-105 z-20'
                         : 'border border-white/15 hover:border-white/50 bg-black/40 opacity-70 hover:opacity-100'
                     }`}
                   >
@@ -230,7 +230,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
           </div>
 
           {/* ─── Column 2: Center Player Cutout (Aligned Flushed to Bottom Edge, Rising Animation) ─── */}
-          <div className="lg:col-span-4 relative self-stretch flex flex-col justify-end items-center overflow-visible">
+          <div className="lg:col-span-4 xl:col-span-4 relative self-stretch flex flex-col justify-end items-center overflow-visible">
             
             {/* Background Big Watermark Text */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
@@ -283,8 +283,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Entering from Right) ─── */}
-          <div className="lg:col-span-4 flex flex-col justify-end pb-8 sm:pb-12">
+          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Wider Width, Entering from Right) ─── */}
+          <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-end pb-8 sm:pb-12">
             <AnimatePresence mode="wait">
               <motion.div 
                 key={`card-anim-${activePlayer.id}`}
@@ -292,7 +292,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 25 }}
                 transition={{ duration: 0.38, ease: 'easeOut' }}
-                className="relative bg-white text-slate-900 rounded-none p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-slate-300"
+                className="relative bg-white text-slate-900 rounded-none p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-slate-300 w-full"
               >
                 {/* Top Accent Bar */}
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-dashed border-slate-300 mb-4">
