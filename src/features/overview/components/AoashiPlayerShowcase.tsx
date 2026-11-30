@@ -229,7 +229,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 2: Center Player Cutout (Massive, Flushed to Bottom Edge, Name Shifted Slightly Down) ─── */}
+      {/* ─── Column 2: Center Player Cutout & Background Name Typography ─── */}
           <div className="relative flex-1 self-stretch flex flex-col justify-end items-center overflow-visible z-10 min-h-[480px] sm:min-h-[580px] lg:min-h-[740px]">
             
             {/* Background Big Watermark Text */}
@@ -240,10 +240,10 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
 
             {/* Graphic Accent Circle */}
-            <div className="absolute top-16 right-10 w-32 h-32 rounded-full border border-red-600/15 pointer-events-none animate-pulse" />
+            <div className="absolute top-16 right-10 w-32 h-32 rounded-full border border-red-600/15 pointer-events-none animate-pulse z-0" />
 
-            {/* Giant Dynamic Player Name: Slightly Lowered as requested */}
-            <div className="absolute top-12 sm:top-16 right-4 sm:right-8 z-20 pointer-events-none text-right">
+            {/* Dynamic Player Name Behind the Cutout (z-0, Player Image is z-10) */}
+            <div className="absolute top-10 sm:top-14 inset-x-0 z-0 pointer-events-none text-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`name-anim-${activePlayer.id}`}
@@ -251,19 +251,20 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.38, ease: 'easeOut' }}
+                  className="flex flex-col items-center"
                 >
-                  <span className="block font-['Bebas_Neue',_'Montserrat',_sans-serif] text-4xl sm:text-6xl lg:text-7xl text-white tracking-widest uppercase drop-shadow-[0_6px_20px_rgba(0,0,0,1)] leading-none">
+                  <span className="block font-['Action_Comics',_'Oswald',_'Bebas_Neue',_sans-serif] text-5xl sm:text-7xl lg:text-[92px] text-white/95 tracking-wide uppercase drop-shadow-[0_8px_25px_rgba(0,0,0,1)] leading-none select-none whitespace-nowrap px-4">
                     {activePlayer.name}
                   </span>
-                  <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.25em] uppercase drop-shadow mt-1.5">
+                  <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.3em] uppercase drop-shadow mt-2">
                     JERSEY NO. {activePlayer.jerseyNumber || '10'}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Player Cutout: Truly Massive size, Rising from exact bottom edge */}
-            <div className="relative z-10 w-full max-w-[500px] sm:max-w-[620px] lg:max-w-[760px] h-[540px] sm:h-[640px] lg:h-[740px] flex items-end justify-center">
+            {/* Player Cutout: In Front of the Name (z-10), Rising from exact bottom edge */}
+            <div className="relative z-10 w-full max-w-[500px] sm:max-w-[620px] lg:max-w-[760px] h-[540px] sm:h-[640px] lg:h-[740px] flex items-end justify-center pointer-events-none">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`img-anim-${activePlayer.id}`}
@@ -276,7 +277,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                   <img
                     src={activePlayer.profileImageUrl || activePlayer.coverImageUrl || FALLBACK_IMAGE}
                     alt={activePlayer.name}
-                    className="w-full h-full object-contain object-bottom drop-shadow-[0_15px_35px_rgba(0,0,0,0.98)] filter contrast-110 brightness-105"
+                    className="w-full h-full object-contain object-bottom drop-shadow-[0_20px_45px_rgba(0,0,0,1)] filter contrast-110 brightness-105"
                   />
                 </motion.div>
               </AnimatePresence>
