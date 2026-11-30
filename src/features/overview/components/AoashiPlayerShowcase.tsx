@@ -256,7 +256,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                     {activePlayer.name}
                   </span>
                   <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.25em] uppercase drop-shadow mt-1">
-                    NO. {activePlayer.jerseyNumber || '10'}
+                    JERSEY NO. {activePlayer.jerseyNumber || '10'}
                   </span>
                 </motion.div>
               </AnimatePresence>
@@ -311,8 +311,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                   </div>
 
                   {activePlayer.jerseyNumber && (
-                    <div className="w-10 h-10 rounded-none bg-slate-950 text-white flex flex-col items-center justify-center font-['Bebas_Neue'] text-xl font-bold leading-none shadow-sm shrink-0">
-                      <span className="text-[8px] font-sans text-slate-400 tracking-tighter">NO.</span>
+                    <div className="px-2.5 h-10 rounded-none bg-slate-950 text-white flex flex-col items-center justify-center font-['Bebas_Neue'] text-xl font-bold leading-none shadow-sm shrink-0">
+                      <span className="text-[7.5px] font-sans text-slate-400 tracking-wider">JERSEY NO.</span>
                       {activePlayer.jerseyNumber}
                     </div>
                   )}
