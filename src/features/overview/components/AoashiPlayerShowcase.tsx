@@ -232,27 +232,27 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             
             {/* Background Big Watermark (First Name) */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-              <span className="font-['Maximum_Voltage',_'Oswald',_sans-serif] text-7xl sm:text-9xl lg:text-[140px] text-white/[0.03] uppercase tracking-wider scale-110 leading-none text-center">
+              <span className="font-['Doctor_Glitch',_'Oswald',_sans-serif] text-7xl sm:text-9xl lg:text-[130px] text-white/[0.03] uppercase tracking-wider scale-110 leading-none text-center">
                 {activePlayer.name.split(' ')[0]}
               </span>
             </div>
 
-            {/* Dynamic Player Name & Number: Styled in 'Maximum Voltage' / 'Oswald' in 2 Lines */}
-            <div className="absolute top-2 sm:top-5 inset-x-0 z-0 pointer-events-none flex flex-col items-center justify-center px-4 max-w-[540px] mx-auto">
+            {/* Dynamic Player Name & Number: Styled in 'Doctor Glitch' - Positioned to the Right Outside Player Head */}
+            <div className="absolute top-4 sm:top-8 right-2 sm:right-6 lg:right-4 z-0 pointer-events-none text-right max-w-[280px] sm:max-w-[340px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`name-anim-${activePlayer.id}`}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, x: 25, y: -10 }}
+                  animate={{ opacity: 1, x: 0, y: 0 }}
+                  exit={{ opacity: 0, x: -15 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
-                  className="flex flex-col items-center text-center w-full"
+                  className="flex flex-col items-end text-right"
                 >
-                  <span className="block font-['Maximum_Voltage',_'Oswald',_sans-serif] text-4xl sm:text-5xl lg:text-6xl text-white tracking-wider uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,1)] leading-[0.95] select-none">
+                  <span className="block font-['Doctor_Glitch',_'Oswald',_sans-serif] text-3xl sm:text-4xl lg:text-5xl text-white tracking-widest uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,1)] leading-[1.05] select-none break-words">
                     {firstName}
                   </span>
                   {lastName && (
-                    <span className="block font-['Maximum_Voltage',_'Oswald',_sans-serif] text-3xl sm:text-4xl lg:text-5xl text-white/90 tracking-wider uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,1)] leading-[0.95] select-none mt-1">
+                    <span className="block font-['Doctor_Glitch',_'Oswald',_sans-serif] text-2xl sm:text-3xl lg:text-4xl text-white/90 tracking-widest uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,1)] leading-[1.05] select-none mt-1 break-words">
                       {lastName}
                     </span>
                   )}
