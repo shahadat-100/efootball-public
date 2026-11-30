@@ -7,6 +7,7 @@ import { TopScorersBars } from '@/features/overview/components/TopScorersBars';
 import { AwardsLeaderboard } from '@/features/overview/components/AwardsLeaderboard';
 import { ActivityTimeline } from '@/features/overview/components/ActivityTimeline';
 import { PlayerSpotlights } from '@/features/overview/components/PlayerSpotlights';
+import { AoashiPlayerShowcase } from '@/features/overview/components/AoashiPlayerShowcase';
 import { TopScorerSpotlights } from '@/features/overview/components/TopScorerSpotlights';
 import { OverviewPointsLeaderboard } from '@/features/overview/components/OverviewPointsLeaderboard';
 import { MonthlyTopXI } from '@/features/overview/components/MonthlyTopXI';
@@ -420,6 +421,15 @@ export function Overview({ setTab }: OverviewProps) {
           <TeamMilestones playerSeasonStats={playerSeasonStats} />
         </div>
       </div>
+
+      {/* ═══ Aoashi Character Style: Top 15 Overall Player Showcase ═══ */}
+      <AoashiPlayerShowcase
+        players={players}
+        playerSeasonStats={playerSeasonStats}
+        playerWeeklyStats={playerWeeklyStats}
+        playerMonthlyStats={playerMonthlyStats}
+        overallTop10={overallTop10}
+      />
 
       {/* ═══ Section 3: Player Spotlights & Top Scorers (Separate Section) ═══ */}
       <PlayerSpotlights

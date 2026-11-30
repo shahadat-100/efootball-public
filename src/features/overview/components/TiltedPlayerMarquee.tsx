@@ -1,6 +1,5 @@
 import React from 'react';
 import { Player } from '@/features/players/types';
-import { useNavigate } from 'react-router-dom';
 
 interface TiltedPlayerMarqueeProps {
   monthlyTop10: { player: Player; points: number; rank: number }[];
@@ -13,7 +12,6 @@ export const TiltedPlayerMarquee: React.FC<TiltedPlayerMarqueeProps> = ({
   monthlyTop10,
   overallTop10,
 }) => {
-  const navigate = useNavigate();
 
   // Triple duplicate for seamless infinite loop
   const row1Stream = [...monthlyTop10, ...monthlyTop10, ...monthlyTop10];
@@ -32,8 +30,7 @@ export const TiltedPlayerMarquee: React.FC<TiltedPlayerMarqueeProps> = ({
     return (
       <div
         key={`${p.id}-${idx}-${rowNum}`}
-        onClick={() => navigate(`/players`)}
-        className="w-[220px] sm:w-[260px] shrink-0 cursor-pointer select-none group"
+        className="w-[220px] sm:w-[260px] shrink-0 select-none group"
       >
         {/* Card Artwork / Photo — Exact 1080x1350 (4:5) Aspect Ratio */}
         <div
