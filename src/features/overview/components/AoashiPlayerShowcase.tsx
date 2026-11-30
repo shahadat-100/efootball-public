@@ -116,7 +116,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
   const customTag = activePlayer.customTags?.[0] || activePlayer.customStringTags?.[0] || 'First Team';
 
   return (
-    <section className="relative w-full my-8 sm:my-14 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none">
+    <section className="relative w-full my-8 sm:my-14 overflow-hidden rounded-none border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none">
       {/* ═══ Section Background (secondsec.svg) ═══ */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
