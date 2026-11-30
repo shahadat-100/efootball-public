@@ -115,6 +115,11 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
 
   const customTag = activePlayer.customTags?.[0] || activePlayer.customStringTags?.[0] || 'First Team';
 
+  // Format player name nicely into 2 lines
+  const nameParts = activePlayer.name.trim().split(/\s+/);
+  const firstName = nameParts.length > 2 ? nameParts.slice(0, 2).join(' ') : nameParts[0];
+  const lastName = nameParts.length > 2 ? nameParts.slice(2).join(' ') : nameParts.slice(1).join(' ');
+
   return (
     <section className="relative w-full my-8 sm:my-14 overflow-hidden rounded-none border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none">
       {/* ═══ Section Background (secondsec.svg) ═══ */}
@@ -151,11 +156,11 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
           </div>
         </div>
 
-        {/* ═══ Main Showcase Flex: Left Grid | Center Cutout (Enlarged) | Right Stat Card ═══ */}
-        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-between w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-hidden">
+        {/* ═══ Main Showcase Flex: Left Grid | Center Cutout | Right Stat Card ═══ */}
+        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-between w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-visible pb-1 sm:pb-2">
           
-          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Directly Under Title on Far Left) ─── */}
-          <div className="w-full lg:w-auto lg:self-start lg:pt-1 flex flex-col z-20 shrink-0">
+          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Shifted Right Inward, No Clipping) ─── */}
+          <div className="w-full lg:w-auto lg:self-start lg:pt-1 lg:pl-3 xl:pl-6 flex flex-col z-20 shrink-0 p-1">
             <div className="flex items-center justify-between pb-2 text-xs uppercase tracking-widest text-white/60 font-semibold border-b border-white/10 mb-3 w-full max-w-[310px] sm:max-w-[340px]">
               <span className="flex items-center gap-1.5 text-[11px]">
                 <Sparkles className="w-3 h-3 text-amber-400" />
@@ -167,7 +172,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
 
             {/* 4 Columns Grid: 3 rows of 4 + 1 row of 3 = 15 total */}
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-2 w-full max-w-[310px] sm:max-w-[340px]">
+            <div className="grid grid-cols-4 gap-2 sm:gap-2.5 w-full max-w-[310px] sm:max-w-[340px] p-1">
               {top15List.map((entry, idx) => {
                 const isSelected = idx === selectedIndex;
                 const p = entry.player;
@@ -222,21 +227,18 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 2: Center Player Cutout (Player Name Centered Behind Head, z-0) ─── */}
+          {/* ─── Column 2: Center Player Cutout (Name Behind Head in Anime Typography) ─── */}
           <div className="relative flex-1 self-stretch flex flex-col justify-end items-center overflow-visible z-10 min-h-[460px] sm:min-h-[540px] lg:min-h-[660px]">
             
             {/* Background Big Watermark (First Name) */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-              <span className="font-['Bebas_Neue',_sans-serif] text-7xl sm:text-9xl lg:text-[140px] text-white/[0.03] font-black uppercase tracking-wider scale-110 leading-none text-center">
+              <span className="font-['Maximum_Voltage',_'Oswald',_sans-serif] text-7xl sm:text-9xl lg:text-[140px] text-white/[0.03] uppercase tracking-wider scale-110 leading-none text-center">
                 {activePlayer.name.split(' ')[0]}
               </span>
             </div>
 
-            {/* Graphic Accent Circle */}
-            <div className="absolute top-12 right-12 w-28 h-28 rounded-full border border-red-600/15 pointer-events-none animate-pulse z-0" />
-
-            {/* Clean Condensed Player Name Centered Behind Player Cutout (z-0, image is z-10) */}
-            <div className="absolute top-4 sm:top-6 inset-x-0 z-0 pointer-events-none flex flex-col items-center justify-center px-4 max-w-[580px] mx-auto">
+            {/* Dynamic Player Name & Number: Styled in 'Maximum Voltage' / 'Oswald' in 2 Lines */}
+            <div className="absolute top-2 sm:top-5 inset-x-0 z-0 pointer-events-none flex flex-col items-center justify-center px-4 max-w-[540px] mx-auto">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`name-anim-${activePlayer.id}`}
@@ -246,18 +248,15 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                   transition={{ duration: 0.35, ease: 'easeOut' }}
                   className="flex flex-col items-center text-center w-full"
                 >
-                  {/* Clean 2-line auto formatted stack: first word & rest of name */}
-                  <span className="block font-['Bebas_Neue',_'Oswald',_sans-serif] text-4xl sm:text-6xl lg:text-7xl text-white tracking-widest uppercase drop-shadow-[0_4px_18px_rgba(0,0,0,1)] leading-[0.92] select-none break-words">
-                    {activePlayer.name.split(' ').length > 2 ? (
-                      <>
-                        <span className="block">{activePlayer.name.split(' ').slice(0, 2).join(' ')}</span>
-                        <span className="block text-white/90">{activePlayer.name.split(' ').slice(2).join(' ')}</span>
-                      </>
-                    ) : (
-                      activePlayer.name
-                    )}
+                  <span className="block font-['Maximum_Voltage',_'Oswald',_sans-serif] text-4xl sm:text-5xl lg:text-6xl text-white tracking-wider uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,1)] leading-[0.95] select-none">
+                    {firstName}
                   </span>
-                  <span className="inline-block font-mono text-[11px] sm:text-xs text-amber-400 font-bold tracking-[0.3em] uppercase drop-shadow mt-1.5 px-2.5 py-0.5 bg-black/50 border border-amber-400/30">
+                  {lastName && (
+                    <span className="block font-['Maximum_Voltage',_'Oswald',_sans-serif] text-3xl sm:text-4xl lg:text-5xl text-white/90 tracking-wider uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,1)] leading-[0.95] select-none mt-1">
+                      {lastName}
+                    </span>
+                  )}
+                  <span className="inline-block font-mono text-[11px] sm:text-xs text-amber-400 font-bold tracking-[0.28em] uppercase drop-shadow mt-2 px-2.5 py-0.5 bg-black/60 border border-amber-400/30">
                     JERSEY NO. {activePlayer.jerseyNumber || '10'}
                   </span>
                 </motion.div>
@@ -285,8 +284,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Far Right, Wider) ─── */}
-          <div className="w-full lg:w-[400px] xl:w-[440px] flex flex-col justify-end pb-6 sm:pb-8 z-20 shrink-0">
+          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Shifted Left Inward) ─── */}
+          <div className="w-full lg:w-[380px] xl:w-[420px] lg:pr-3 xl:pr-6 flex flex-col justify-end pb-6 sm:pb-8 z-20 shrink-0">
             <AnimatePresence mode="wait">
               <motion.div 
                 key={`card-anim-${activePlayer.id}`}
