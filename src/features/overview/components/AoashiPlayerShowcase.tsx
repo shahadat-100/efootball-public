@@ -136,7 +136,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,_rgba(188,1,0,0.18),_transparent_60%)]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0">
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0">
         {/* ═══ Header Title Bar: Clean // ELITE ROSTER ═══ */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 sm:pb-6 border-b border-white/10 mb-4 sm:mb-6">
           <div>
@@ -158,12 +158,12 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
           </div>
         </div>
 
-        {/* ═══ Main Showcase Grid (3 Columns: Left Centered Grid (3 cols) | Center Cutout (4 cols) | Right Stat Card (5 cols)) ═══ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[580px] sm:min-h-[640px] lg:min-h-[700px]">
+        {/* ═══ Main Showcase Flex Layout: Left Grid (Far-Left) | Center Cutout (Enlarged) | Right Stat Card (Far-Right) ═══ */}
+        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-between w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] overflow-visible">
           
-          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Centered Vertically) ─── */}
-          <div className="lg:col-span-3 xl:col-span-3 flex flex-col justify-center my-auto">
-            <div className="flex items-center justify-between pb-2 text-xs uppercase tracking-widest text-white/60 font-semibold border-b border-white/10 mb-3 max-w-[340px]">
+          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Positioned Up, Directly Below Title, Pushed Far Left) ─── */}
+          <div className="w-full lg:w-auto lg:self-start lg:pt-2 flex flex-col z-20 shrink-0">
+            <div className="flex items-center justify-between pb-2 text-xs uppercase tracking-widest text-white/60 font-semibold border-b border-white/10 mb-3 w-full max-w-[310px] sm:max-w-[340px]">
               <span className="flex items-center gap-1.5 text-[11px]">
                 <Sparkles className="w-3 h-3 text-amber-400" />
                 CHOOSE A PLAYER
@@ -173,8 +173,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
               </span>
             </div>
 
-            {/* 4 Columns Grid: 3 rows of 4 + 1 row of 3 = 15 total (single crisp outline) */}
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-2 max-w-[340px]">
+            {/* 4 Columns Grid: 3 rows of 4 + 1 row of 3 = 15 total (Compact, pushed to left) */}
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2 w-full max-w-[310px] sm:max-w-[340px]">
               {top15List.map((entry, idx) => {
                 const isSelected = idx === selectedIndex;
                 const p = entry.player;
@@ -229,21 +229,21 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 2: Center Player Cutout (Aligned Flushed to Bottom Edge, Rising Animation) ─── */}
-          <div className="lg:col-span-4 xl:col-span-4 relative self-stretch flex flex-col justify-end items-center overflow-visible">
+          {/* ─── Column 2: Center Player Cutout (Massive, Flushed to Bottom Edge, Name Shifted Slightly Down) ─── */}
+          <div className="relative flex-1 self-stretch flex flex-col justify-end items-center overflow-visible z-10 min-h-[480px] sm:min-h-[580px] lg:min-h-[740px]">
             
             {/* Background Big Watermark Text */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-              <span className="font-['Bebas_Neue',_sans-serif] text-7xl sm:text-9xl lg:text-[140px] text-white/[0.04] font-black uppercase tracking-wider scale-110 leading-none text-center">
+              <span className="font-['Bebas_Neue',_sans-serif] text-7xl sm:text-9xl lg:text-[150px] text-white/[0.04] font-black uppercase tracking-wider scale-110 leading-none text-center">
                 {activePlayer.name.split(' ')[0]}
               </span>
             </div>
 
             {/* Graphic Accent Circle */}
-            <div className="absolute top-12 right-2 w-32 h-32 rounded-full border border-red-600/15 pointer-events-none animate-pulse" />
+            <div className="absolute top-16 right-10 w-32 h-32 rounded-full border border-red-600/15 pointer-events-none animate-pulse" />
 
-            {/* Giant Dynamic Player Name: Top/Side of Player, dropping in from top */}
-            <div className="absolute top-2 sm:top-4 right-0 sm:-right-4 z-20 pointer-events-none text-right">
+            {/* Giant Dynamic Player Name: Slightly Lowered as requested */}
+            <div className="absolute top-12 sm:top-16 right-4 sm:right-8 z-20 pointer-events-none text-right">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`name-anim-${activePlayer.id}`}
@@ -255,15 +255,15 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                   <span className="block font-['Bebas_Neue',_'Montserrat',_sans-serif] text-4xl sm:text-6xl lg:text-7xl text-white tracking-widest uppercase drop-shadow-[0_6px_20px_rgba(0,0,0,1)] leading-none">
                     {activePlayer.name}
                   </span>
-                  <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.25em] uppercase drop-shadow mt-1">
+                  <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.25em] uppercase drop-shadow mt-1.5">
                     JERSEY NO. {activePlayer.jerseyNumber || '10'}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Player Cutout: Rising from exact bottom edge */}
-            <div className="relative z-10 w-full max-w-[440px] sm:max-w-[540px] lg:max-w-[620px] h-[520px] sm:h-[620px] lg:h-[700px] flex items-end justify-center">
+            {/* Player Cutout: Truly Massive size, Rising from exact bottom edge */}
+            <div className="relative z-10 w-full max-w-[500px] sm:max-w-[620px] lg:max-w-[760px] h-[540px] sm:h-[640px] lg:h-[740px] flex items-end justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`img-anim-${activePlayer.id}`}
@@ -283,8 +283,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Wider Width, Entering from Right) ─── */}
-          <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-end pb-8 sm:pb-12">
+          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Pushed Far Right) ─── */}
+          <div className="w-full lg:w-[360px] xl:w-[400px] flex flex-col justify-end pb-8 sm:pb-12 z-20 shrink-0">
             <AnimatePresence mode="wait">
               <motion.div 
                 key={`card-anim-${activePlayer.id}`}
@@ -292,7 +292,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 25 }}
                 transition={{ duration: 0.38, ease: 'easeOut' }}
-                className="relative bg-white text-slate-900 rounded-none p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-slate-300 w-full"
+                className="relative bg-white text-slate-900 rounded-none p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-slate-300 w-full"
               >
                 {/* Top Accent Bar */}
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-dashed border-slate-300 mb-4">
