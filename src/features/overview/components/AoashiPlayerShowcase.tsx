@@ -116,14 +116,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
   const customTag = activePlayer.customTags?.[0] || activePlayer.customStringTags?.[0] || 'First Team';
 
   return (
-    <section 
-      className="relative overflow-hidden mb-12 bg-[#070709] border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] select-none"
-      style={{
-        width: '100vw',
-        marginLeft: 'calc(-50vw + 50%)',
-        marginRight: 'calc(-50vw + 50%)',
-      }}
-    >
+    <section className="relative w-full my-8 sm:my-14 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none">
       {/* ═══ Section Background (secondsec.svg) ═══ */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
@@ -136,9 +129,9 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,_rgba(188,1,0,0.18),_transparent_60%)]" />
       </div>
 
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-0">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-0">
         {/* ═══ Header Title Bar: Clean // ELITE ROSTER ═══ */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 sm:pb-6 border-b border-white/10 mb-4 sm:mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 sm:pb-5 border-b border-white/10 mb-5 sm:mb-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
@@ -158,11 +151,11 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
           </div>
         </div>
 
-        {/* ═══ Main Showcase Flex Layout: Left Grid (Far-Left) | Center Cutout (Enlarged) | Right Stat Card (Far-Right) ═══ */}
-        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-between w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] overflow-visible">
+        {/* ═══ Main Showcase Flex: Left Grid | Center Cutout (Enlarged) | Right Stat Card ═══ */}
+        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-between w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] overflow-hidden">
           
-          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Positioned Up, Directly Below Title, Pushed Far Left) ─── */}
-          <div className="w-full lg:w-auto lg:self-start lg:pt-2 flex flex-col z-20 shrink-0">
+          {/* ─── Column 1: Left 15-Player Thumbnail Grid (Directly Under Title on Far Left) ─── */}
+          <div className="w-full lg:w-auto lg:self-start lg:pt-1 flex flex-col z-20 shrink-0">
             <div className="flex items-center justify-between pb-2 text-xs uppercase tracking-widest text-white/60 font-semibold border-b border-white/10 mb-3 w-full max-w-[310px] sm:max-w-[340px]">
               <span className="flex items-center gap-1.5 text-[11px]">
                 <Sparkles className="w-3 h-3 text-amber-400" />
@@ -173,7 +166,7 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
               </span>
             </div>
 
-            {/* 4 Columns Grid: 3 rows of 4 + 1 row of 3 = 15 total (Compact, pushed to left) */}
+            {/* 4 Columns Grid: 3 rows of 4 + 1 row of 3 = 15 total */}
             <div className="grid grid-cols-4 gap-1.5 sm:gap-2 w-full max-w-[310px] sm:max-w-[340px]">
               {top15List.map((entry, idx) => {
                 const isSelected = idx === selectedIndex;
@@ -229,63 +222,71 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-      {/* ─── Column 2: Center Player Cutout & Background Name Typography ─── */}
-          <div className="relative flex-1 self-stretch flex flex-col justify-end items-center overflow-visible z-10 min-h-[480px] sm:min-h-[580px] lg:min-h-[740px]">
+          {/* ─── Column 2: Center Player Cutout (Player Name Centered Behind Head, z-0) ─── */}
+          <div className="relative flex-1 self-stretch flex flex-col justify-end items-center overflow-visible z-10 min-h-[460px] sm:min-h-[540px] lg:min-h-[660px]">
             
-            {/* Background Big Watermark Text */}
+            {/* Background Big Watermark (First Name) */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
-              <span className="font-['Bebas_Neue',_sans-serif] text-7xl sm:text-9xl lg:text-[150px] text-white/[0.04] font-black uppercase tracking-wider scale-110 leading-none text-center">
+              <span className="font-['Bebas_Neue',_sans-serif] text-7xl sm:text-9xl lg:text-[140px] text-white/[0.03] font-black uppercase tracking-wider scale-110 leading-none text-center">
                 {activePlayer.name.split(' ')[0]}
               </span>
             </div>
 
             {/* Graphic Accent Circle */}
-            <div className="absolute top-16 right-10 w-32 h-32 rounded-full border border-red-600/15 pointer-events-none animate-pulse z-0" />
+            <div className="absolute top-12 right-12 w-28 h-28 rounded-full border border-red-600/15 pointer-events-none animate-pulse z-0" />
 
-            {/* Dynamic Player Name Behind the Cutout (z-0, Player Image is z-10) */}
-            <div className="absolute top-10 sm:top-14 inset-x-0 z-0 pointer-events-none text-center">
+            {/* Clean Condensed Player Name Centered Behind Player Cutout (z-0, image is z-10) */}
+            <div className="absolute top-4 sm:top-6 inset-x-0 z-0 pointer-events-none flex flex-col items-center justify-center px-4 max-w-[580px] mx-auto">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`name-anim-${activePlayer.id}`}
-                  initial={{ opacity: 0, y: -25 }}
+                  initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.38, ease: 'easeOut' }}
-                  className="flex flex-col items-center"
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  className="flex flex-col items-center text-center w-full"
                 >
-                  <span className="block font-['Action_Comics',_'Oswald',_'Bebas_Neue',_sans-serif] text-5xl sm:text-7xl lg:text-[92px] text-white/95 tracking-wide uppercase drop-shadow-[0_8px_25px_rgba(0,0,0,1)] leading-none select-none whitespace-nowrap px-4">
-                    {activePlayer.name}
+                  {/* Clean 2-line auto formatted stack: first word & rest of name */}
+                  <span className="block font-['Bebas_Neue',_'Oswald',_sans-serif] text-4xl sm:text-6xl lg:text-7xl text-white tracking-widest uppercase drop-shadow-[0_4px_18px_rgba(0,0,0,1)] leading-[0.92] select-none break-words">
+                    {activePlayer.name.split(' ').length > 2 ? (
+                      <>
+                        <span className="block">{activePlayer.name.split(' ').slice(0, 2).join(' ')}</span>
+                        <span className="block text-white/90">{activePlayer.name.split(' ').slice(2).join(' ')}</span>
+                      </>
+                    ) : (
+                      activePlayer.name
+                    )}
                   </span>
-                  <span className="block font-mono text-xs sm:text-sm text-amber-400 font-bold tracking-[0.3em] uppercase drop-shadow mt-2">
+                  <span className="inline-block font-mono text-[11px] sm:text-xs text-amber-400 font-bold tracking-[0.3em] uppercase drop-shadow mt-1.5 px-2.5 py-0.5 bg-black/50 border border-amber-400/30">
                     JERSEY NO. {activePlayer.jerseyNumber || '10'}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Player Cutout: In Front of the Name (z-10), Rising from exact bottom edge */}
-            <div className="relative z-10 w-full max-w-[500px] sm:max-w-[620px] lg:max-w-[760px] h-[540px] sm:h-[640px] lg:h-[740px] flex items-end justify-center pointer-events-none">
+            {/* Player Cutout: Rising from exact bottom edge in front (z-10) */}
+            <div className="relative z-10 w-full max-w-[460px] sm:max-w-[560px] lg:max-w-[660px] h-[480px] sm:h-[580px] lg:h-[660px] flex items-end justify-center pointer-events-none">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`img-anim-${activePlayer.id}`}
-                  initial={{ opacity: 0, y: 80, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 70, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 40, scale: 0.96 }}
-                  transition={{ duration: 0.42, ease: 'easeOut' }}
+                  exit={{ opacity: 0, y: 35, scale: 0.96 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
                   className="w-full h-full flex items-end justify-center"
                 >
                   <img
                     src={activePlayer.profileImageUrl || activePlayer.coverImageUrl || FALLBACK_IMAGE}
                     alt={activePlayer.name}
-                    className="w-full h-full object-contain object-bottom drop-shadow-[0_20px_45px_rgba(0,0,0,1)] filter contrast-110 brightness-105"
+                    className="w-full h-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,1)] filter contrast-110 brightness-105"
                   />
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
 
-          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Pushed Far Right, Wider Width) ─── */}
-          <div className="w-full lg:w-[420px] xl:w-[470px] flex flex-col justify-end pb-8 sm:pb-12 z-20 shrink-0">
+          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Far Right, Wider) ─── */}
+          <div className="w-full lg:w-[400px] xl:w-[440px] flex flex-col justify-end pb-6 sm:pb-8 z-20 shrink-0">
             <AnimatePresence mode="wait">
               <motion.div 
                 key={`card-anim-${activePlayer.id}`}
