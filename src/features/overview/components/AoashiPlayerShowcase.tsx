@@ -284,8 +284,8 @@ export const AoashiPlayerShowcase: React.FC<AoashiPlayerShowcaseProps> = ({
             </div>
           </div>
 
-          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Pushed Far Right) ─── */}
-          <div className="w-full lg:w-[360px] xl:w-[400px] flex flex-col justify-end pb-8 sm:pb-12 z-20 shrink-0">
+          {/* ─── Column 3: Right Side Clean Aoashi Style Stat Card (Pushed Far Right, Wider Width) ─── */}
+          <div className="w-full lg:w-[420px] xl:w-[470px] flex flex-col justify-end pb-8 sm:pb-12 z-20 shrink-0">
             <AnimatePresence mode="wait">
               <motion.div 
                 key={`card-anim-${activePlayer.id}`}
