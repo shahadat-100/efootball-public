@@ -382,9 +382,9 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
       }}
     >
       
-      {/* ═══ 3D CoverFlow / Card Stack Container (Compact Height) ═══ */}
+      {/* ═══ 3D CoverFlow / Card Stack Container (Compact Height & Width) ═══ */}
       <div
-        className="relative w-[190px] sm:w-[235px] md:w-[260px] h-[225px] sm:h-[280px] md:h-[315px]"
+        className="relative w-[160px] sm:w-[195px] md:w-[220px] h-[190px] sm:h-[235px] md:h-[265px]"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {cards.map((card, i) => {
@@ -416,45 +416,45 @@ export const HeaderCardStack: React.FC<HeaderCardStackProps> = ({
             opacity = 1;
             if (isHoveredThis) {
               // Portfolio book pull-out effect: pulls up, forward and slightly scales
-              transformStyle = 'translate3d(0, -22px, 95px) rotateY(0deg) scale(1.07)';
+              transformStyle = 'translate3d(0, -18px, 80px) rotateY(0deg) scale(1.05)';
             } else {
-              transformStyle = 'translate3d(0, 0, 45px) rotateY(0deg) scale(1)';
+              transformStyle = 'translate3d(0, 0, 35px) rotateY(0deg) scale(1)';
             }
           } else if (slot === 1) {
             // Right 1 (Immediate Right)
             zIndex = 30;
             opacity = 0.96;
             if (isHoveredThis) {
-              transformStyle = 'translate3d(clamp(100px, 17vw, 165px), -16px, 70px) rotateY(-8deg) scale(0.98)';
+              transformStyle = 'translate3d(clamp(85px, 14vw, 140px), -12px, 60px) rotateY(-8deg) scale(0.97)';
             } else {
-              transformStyle = 'translate3d(clamp(90px, 15vw, 150px), 0, -25px) rotateY(-18deg) scale(0.9)';
+              transformStyle = 'translate3d(clamp(75px, 12vw, 125px), 0, -20px) rotateY(-18deg) scale(0.9)';
             }
           } else if (slot === -1) {
             // Left 1 (Immediate Left)
             zIndex = 30;
             opacity = 0.96;
             if (isHoveredThis) {
-              transformStyle = 'translate3d(clamp(-165px, -17vw, -100px), -16px, 70px) rotateY(8deg) scale(0.98)';
+              transformStyle = 'translate3d(clamp(-140px, -14vw, -85px), -12px, 60px) rotateY(8deg) scale(0.97)';
             } else {
-              transformStyle = 'translate3d(clamp(-150px, -15vw, -90px), 0, -25px) rotateY(18deg) scale(0.9)';
+              transformStyle = 'translate3d(clamp(-125px, -12vw, -75px), 0, -20px) rotateY(18deg) scale(0.9)';
             }
           } else if (slot === 2) {
             // Right 2 (Far Right — visible on sm+ screens)
             zIndex = 20;
             opacity = 0.65;
             if (isHoveredThis) {
-              transformStyle = 'translate3d(clamp(180px, 29vw, 290px), -12px, 35px) rotateY(-14deg) scale(0.86)';
+              transformStyle = 'translate3d(clamp(150px, 24vw, 240px), -10px, 30px) rotateY(-14deg) scale(0.85)';
             } else {
-              transformStyle = 'translate3d(clamp(165px, 27vw, 270px), 0, -75px) rotateY(-28deg) scale(0.78)';
+              transformStyle = 'translate3d(clamp(135px, 22vw, 220px), 0, -60px) rotateY(-28deg) scale(0.78)';
             }
           } else if (slot === -2) {
             // Left 2 (Far Left — visible on sm+ screens)
             zIndex = 20;
             opacity = 0.65;
             if (isHoveredThis) {
-              transformStyle = 'translate3d(clamp(-290px, -29vw, -180px), -12px, 35px) rotateY(14deg) scale(0.86)';
+              transformStyle = 'translate3d(clamp(-240px, -24vw, -150px), -10px, 30px) rotateY(14deg) scale(0.85)';
             } else {
-              transformStyle = 'translate3d(clamp(-270px, -27vw, -165px), 0, -75px) rotateY(28deg) scale(0.78)';
+              transformStyle = 'translate3d(clamp(-220px, -22vw, -135px), 0, -60px) rotateY(28deg) scale(0.78)';
             }
           } else {
             // Deep in back stack (hidden)
